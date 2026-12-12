@@ -3,11 +3,14 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { UserRound, Mail, Lock, LayoutGrid, Eye, EyeOff, UserPlus } from 'lucide-react';
 import { apiRequest } from '../services/api';
 import { useAuthStore } from '../stores/authStore';
 import PublicContact from '../components/PublicContact';
 import BrandLogo from '../components/BrandLogo';
 import AnimatedAuthBackground from '../components/AnimatedAuthBackground';
+import FormField from '../components/FormField';
+import Button from '../components/Button';
 
 const schema = z.object({
   fullName: z.string().min(2, 'Indique o nome'),
@@ -20,6 +23,7 @@ export default function SignupPage() {
   const navigate = useNavigate();
   const setSession = useAuthStore((s) => s.setSession);
   const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -53,89 +57,116 @@ export default function SignupPage() {
     <div className="relative min-h-screen overflow-hidden bg-navy text-white">
       <AnimatedAuthBackground />
 
-      <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center gap-10 px-4 py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div>
-          <BrandLogo size={56} className="text-2xl md:text-3xl" />
-          <p className="mt-4 max-w-md text-brand-light/90">
-            Uma API. Vários métodos de pagamento. Feito para Angola.
+      <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col px-4 py-6 md:py-8">
+        <header className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 px-3 py-2.5 backdrop-blur-xl md:px-4">
+          <BrandLogo variant="full" size={80} />
+          <p className="hidden text-xs font-medium uppercase tracking-widest text-white/55 sm:block">
+            Criar conta
           </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
-            Se desenvolve software, use o KwanzaPay como gateway de pagamentos online (GPO):
-            integre uma vez e ofereça pagamentos digitais aos seus clientes sem construir
-            ligações individuais a cada provedor financeiro.
-          </p>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
-            Se gere um negócio, acompanhe transacções, volume em AOA e o desempenho das suas
-            aplicações num único painel.
-          </p>
+        </header>
 
-          <PublicContact className="mt-8" />
-        </div>
-
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="w-full space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md md:p-8"
-        >
-          <div>
-            <p className="font-display text-2xl font-semibold">Criar conta</p>
-            <p className="mt-1 text-sm text-white/60">
-              Já tem conta?{' '}
-              <Link to="/login" className="text-brand-light hover:underline">
-                Entrar
-              </Link>
+        <div className="grid flex-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <section className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-md md:p-8">
+            <p className="text-lg text-brand-light/90 md:text-xl">
+              Uma API. Vários métodos de pagamento. Feito para Angola.
             </p>
-          </div>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+              Se desenvolve software, use o KwanzaPay como gateway de pagamentos online (GPO):
+              integre uma vez e ofereça pagamentos digitais aos seus clientes sem construir
+              ligações individuais a cada provedor financeiro.
+            </p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
+              Se gere um negócio, acompanhe transacções, volume em AOA e o desempenho das suas
+              aplicações num único painel.
+            </p>
 
-          <label className="block space-y-1.5 text-sm">
-            <span>Nome</span>
-            <input
-              className="w-full rounded-lg border border-white/15 bg-navy/40 px-3 py-2.5 outline-none ring-brand focus:ring-2"
+            <PublicContact className="mt-8" />
+          </section>
+
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="w-full space-y-4 rounded-3xl border border-white/10 bg-navy/60 p-6 shadow-2xl backdrop-blur-xl md:p-8"
+          >
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
+                Começar agora
+              </p>
+              <p className="mt-2 font-display text-2xl font-semibold tracking-tight">Criar conta</p>
+              <p className="mt-2 text-sm text-white/60">
+                Já tem conta?{' '}
+                <Link to="/login" className="text-brand-light hover:underline">
+                  Entrar
+                </Link>
+              </p>
+            </div>
+
+            <FormField
+              tone="dark"
+              label="Nome"
+              icon={UserRound}
+              placeholder="ex.: Ana Silva"
+              autoComplete="name"
+              error={errors.fullName?.message}
               {...register('fullName')}
             />
-            {errors.fullName ? <span className="text-red-300">{errors.fullName.message}</span> : null}
-          </label>
 
-          <label className="block space-y-1.5 text-sm">
-            <span>Email</span>
-            <input
+            <FormField
+              tone="dark"
+              label="Email"
               type="email"
-              className="w-full rounded-lg border border-white/15 bg-navy/40 px-3 py-2.5 outline-none ring-brand focus:ring-2"
+              icon={Mail}
+              placeholder="ex.: nome@empresa.co.ao"
+              autoComplete="email"
+              error={errors.email?.message}
               {...register('email')}
             />
-            {errors.email ? <span className="text-red-300">{errors.email.message}</span> : null}
-          </label>
 
-          <label className="block space-y-1.5 text-sm">
-            <span>Palavra-passe</span>
-            <input
-              type="password"
-              className="w-full rounded-lg border border-white/15 bg-navy/40 px-3 py-2.5 outline-none ring-brand focus:ring-2"
+            <FormField
+              tone="dark"
+              label="Palavra-passe"
+              type={showPassword ? 'text' : 'password'}
+              icon={Lock}
+              placeholder="Mínimo 8 caracteres"
+              autoComplete="new-password"
+              error={errors.password?.message}
+              rightSlot={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="rounded-lg p-2 text-white/60 transition hover:text-white"
+                  aria-label={showPassword ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              }
               {...register('password')}
             />
-            {errors.password ? <span className="text-red-300">{errors.password.message}</span> : null}
-          </label>
 
-          <label className="block space-y-1.5 text-sm">
-            <span>Tipo de conta</span>
-            <select
-              className="w-full rounded-lg border border-white/15 bg-navy/40 px-3 py-2.5 outline-none ring-brand focus:ring-2"
+            <FormField
+              tone="dark"
+              as="select"
+              label="Tipo de conta"
+              icon={LayoutGrid}
               {...register('role')}
             >
               <option value="developer">Desenvolvedor de software</option>
               <option value="merchant">Empresa / comerciante</option>
-            </select>
-          </label>
+            </FormField>
 
-          {error ? <p className="text-sm text-red-300">{error}</p> : null}
+            {error ? <p className="text-sm text-red-300">{error}</p> : null}
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded-lg bg-brand px-4 py-2.5 font-medium text-white hover:bg-brand/90 disabled:opacity-60"
-          >
-            {isSubmitting ? 'A criar…' : 'Criar conta'}
-          </button>
-        </form>
+            <Button
+              type="submit"
+              variant="auth"
+              icon={UserPlus}
+              loading={isSubmitting}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'A criar…' : 'Criar conta'}
+            </Button>
+          </form>
+        </div>
       </div>
     </div>
   );

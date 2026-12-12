@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowRight,
   CheckCircle2,
   Clock3,
+  FlaskConical,
   Loader2,
   RotateCcw,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import BrandLogo from '../../components/BrandLogo';
+import Button from '../../components/Button';
 
 const AMOUNT = 1500;
 const REFERENCE = 'KP-DEMO-001';
@@ -18,6 +21,7 @@ const METHODS = [
     id: 'sandbox',
     label: 'Ambiente de testes — simular pagamento',
     hint: 'Não movimenta dinheiro real',
+    icon: FlaskConical,
   },
 ];
 
@@ -26,16 +30,19 @@ const OUTCOMES = [
     id: 'succeeded',
     label: 'Pagamento aprovado',
     description: 'Simula confirmação imediata do provedor.',
+    icon: CheckCircle2,
   },
   {
     id: 'pending',
     label: 'Pagamento pendente',
     description: 'Simula espera por confirmação (ex.: referência).',
+    icon: Clock3,
   },
   {
     id: 'failed',
     label: 'Pagamento rejeitado',
     description: 'Simula falha ou recusa do provedor.',
+    icon: XCircle,
   },
 ];
 
@@ -105,14 +112,14 @@ function ResultView({ status, onRetry }) {
         </div>
       </dl>
 
-      <button
-        type="button"
+      <Button
+        variant="primary"
+        icon={RotateCcw}
+        className="mt-6 w-full rounded-lg"
         onClick={onRetry}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 font-medium text-white hover:bg-brand/90"
       >
-        <RotateCcw size={16} />
         Novo pagamento de demonstração
-      </button>
+      </Button>
     </div>
   );
 }
@@ -187,20 +194,24 @@ export default function CheckoutDemo() {
               <p className="text-sm font-medium">Método de pagamento</p>
               {METHODS.map((method) => {
                 const selected = methodId === method.id;
+                const Icon = method.icon;
                 return (
                   <button
                     key={method.id}
                     type="button"
                     onClick={() => setMethodId(method.id)}
-                    className={`w-full rounded-lg border px-4 py-3 text-left text-sm transition ${
+                    className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left text-sm transition ${
                       selected
                         ? 'border-brand bg-brand/5 ring-2 ring-brand/30'
                         : 'border-navy/10 hover:border-brand/40 dark:border-white/10'
                     }`}
                   >
-                    <span className="font-medium">{method.label}</span>
-                    <span className="mt-1 block text-xs text-navy/55 dark:text-white/55">
-                      {method.hint}
+                    <Icon size={18} className="mt-0.5 shrink-0 text-brand" strokeWidth={1.75} />
+                    <span className="min-w-0">
+                      <span className="block font-medium">{method.label}</span>
+                      <span className="mt-1 block text-xs text-navy/55 dark:text-white/55">
+                        {method.hint}
+                      </span>
                     </span>
                   </button>
                 );
@@ -212,20 +223,24 @@ export default function CheckoutDemo() {
               <div className="space-y-2">
                 {OUTCOMES.map((outcome) => {
                   const selected = outcomeId === outcome.id;
+                  const Icon = outcome.icon;
                   return (
                     <button
                       key={outcome.id}
                       type="button"
                       onClick={() => setOutcomeId(outcome.id)}
-                      className={`w-full rounded-lg border px-4 py-3 text-left text-sm transition ${
+                      className={`flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left text-sm transition ${
                         selected
                           ? 'border-brand bg-brand/5'
                           : 'border-navy/10 hover:border-brand/40 dark:border-white/10'
                       }`}
                     >
-                      <span className="font-medium">{outcome.label}</span>
-                      <span className="mt-1 block text-xs text-navy/55 dark:text-white/55">
-                        {outcome.description}
+                      <Icon size={18} className="mt-0.5 shrink-0 text-brand" strokeWidth={1.75} />
+                      <span className="min-w-0">
+                        <span className="block font-medium">{outcome.label}</span>
+                        <span className="mt-1 block text-xs text-navy/55 dark:text-white/55">
+                          {outcome.description}
+                        </span>
                       </span>
                     </button>
                   );
@@ -235,13 +250,14 @@ export default function CheckoutDemo() {
 
             {error ? <p className="mt-4 text-sm text-danger">{error}</p> : null}
 
-            <button
-              type="button"
+            <Button
+              variant="primary"
+              icon={ArrowRight}
+              className="mt-6 w-full rounded-lg"
               onClick={handleContinue}
-              className="mt-6 w-full rounded-lg bg-brand px-4 py-2.5 font-medium text-white hover:bg-brand/90"
             >
               Continuar
-            </button>
+            </Button>
 
             <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-navy/50 dark:text-white/50">
               <ShieldCheck size={14} />

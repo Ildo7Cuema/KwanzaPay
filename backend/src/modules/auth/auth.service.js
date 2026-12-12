@@ -88,55 +88,98 @@ export async function ensureUserWorkspace({ userId, email, fullName, role = 'dev
     safeRole = role;
   }
 
+  // Toda conta de portal (developer, merchant, admin, superadmin) precisa de um
+  // "comerciante" (workspace) para aplicações, pagamentos e planos.
+  // Admin/superadmin usam o mesmo modelo para testar o produto; a Administração
+  // da plataforma continua a ser a área de gestão global.
   let merchantId = null;
 
-  if (safeRole === 'merchant' || safeRole === 'developer') {
-    const { data: memberships } = await admin
-      .from('merchant_members')
-      .select('merchant_id')
-      .eq('user_id', userId)
-      .limit(1);
+  const { data: memberships } = await admin
+    .from('merchant_members')
+    .select('merchant_id')
+    .eq('user_id', userId)
+    .limit(1);
 
-    if (memberships?.length) {
-      merchantId = memberships[0].merchant_id;
-    } else {
-      const tradeName = fullName || email?.split('@')[0] || 'Comerciante';
-      const { data: merchant, error: merchantError } = await admin
-        .from('merchants')
-        .insert({
-          legal_name: tradeName,
-          trade_name: tradeName,
-          email,
-          // Freemium: activo com Starter grátis (ensureStarterSubscription)
-          status: 'active',
-        })
-        .select('id')
-        .single();
+  if (memberships?.length) {
+    merchantId = memberships[0].merchant_id;
+  } else {
+    const tradeName =
+      fullName ||
+      email?.split('@')[0] ||
+      (safeRole === 'superadmin' || safeRole === 'admin'
+        ? 'Workspace plataforma'
+        : 'Comerciante');
 
-      if (merchantError) {
-        throw new AppError(merchantError.message, 500, 'MERCHANT_CREATE_FAILED');
-      }
+    const { data: merchant, error: merchantError } = await admin
+      .from('merchants')
+      .insert({
+        legal_name: tradeName,
+        trade_name: tradeName,
+        email,
+        // Freemium: activo com Starter grátis (ensureStarterSubscription)
+        status: 'active',
+      })
+      .select('id')
+      .single();
 
-      merchantId = merchant.id;
+    if (merchantError) {
+      throw new AppError(merchantError.message, 500, 'MERCHANT_CREATE_FAILED');
+    }
 
-      await admin.from('merchant_members').insert({
-        merchant_id: merchantId,
-        user_id: userId,
-        member_role: safeRole === 'developer' ? 'developer' : 'owner',
-      });
+    merchantId = merchant.id;
 
-      try {
-        const { ensureStarterSubscription } = await import(
-          '../subscriptions/subscriptions.service.js'
-        );
-        await ensureStarterSubscription(merchantId);
-      } catch {
-        // Migration 004/005 pode ainda não existir — login/status trata fallback.
-      }
+    await admin.from('merchant_members').insert({
+      merchant_id: merchantId,
+      user_id: userId,
+      member_role: safeRole === 'developer' ? 'developer' : 'owner',
+    });
+
+    try {
+      const { ensureStarterSubscription } = await import(
+        '../subscriptions/subscriptions.service.js'
+      );
+      await ensureStarterSubscription(merchantId);
+    } catch {
+      // Migration 004/005 pode ainda não existir — login/status trata fallback.
     }
   }
 
   return { role: safeRole, merchantId };
+}
+
+/**
+ * Resolve o merchant_id da conta; cria o workspace se ainda não existir.
+ * Usado por aplicações, pagamentos e assinaturas.
+ */
+export async function resolveOrCreateMerchantId(user) {
+  if (user?.merchantId) {
+    return user.merchantId;
+  }
+
+  if (!user?.id) {
+    throw new AppError(
+      'Nenhum comerciante associado a esta conta. Complete o registo primeiro.',
+      400,
+      'MERCHANT_REQUIRED',
+    );
+  }
+
+  const workspace = await ensureUserWorkspace({
+    userId: user.id,
+    email: user.email,
+    fullName: user.full_name || user.email?.split('@')[0],
+    role: user.role || 'developer',
+  });
+
+  if (!workspace.merchantId) {
+    throw new AppError(
+      'Nenhum comerciante associado a esta conta. Complete o registo primeiro.',
+      400,
+      'MERCHANT_REQUIRED',
+    );
+  }
+
+  return workspace.merchantId;
 }
 
 export async function signUpWithPassword({ email, password, fullName, role }) {

@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Banknote, AlignLeft, Play } from 'lucide-react';
 import { apiRequest } from '../../services/api';
 import { useAuthStore } from '../../stores/authStore';
+import FormField from '../../components/FormField';
+import Button from '../../components/Button';
 
 function formatAoa(value) {
   return `${Number(value || 0).toLocaleString('pt-AO', {
@@ -145,25 +147,24 @@ export default function ApplicationDetailPage() {
         </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <label className="block space-y-1.5 text-sm">
-            <span className="font-medium">Valor (AOA)</span>
-            <input
-              type="number"
-              min="1"
-              step="0.01"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-            />
-          </label>
-          <label className="block space-y-1.5 text-sm sm:col-span-2">
-            <span className="font-medium">Descrição</span>
-            <input
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-            />
-          </label>
+          <FormField
+            label="Valor (AOA)"
+            type="number"
+            min="1"
+            step="0.01"
+            icon={Banknote}
+            placeholder="ex.: 1500.00"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+          />
+          <FormField
+            label="Descrição"
+            icon={AlignLeft}
+            placeholder="ex.: Pagamento sandbox de teste"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            wrapperClassName="sm:col-span-2"
+          />
         </div>
 
         {formError ? <p className="mt-3 text-sm text-danger">{formError}</p> : null}
@@ -178,14 +179,16 @@ export default function ApplicationDetailPage() {
           </div>
         ) : null}
 
-        <button
-          type="button"
+        <Button
+          variant="primary"
+          icon={Play}
+          loading={createPaymentMutation.isPending}
           disabled={createPaymentMutation.isPending || !Number(amount)}
+          className="mt-4"
           onClick={() => createPaymentMutation.mutate()}
-          className="mt-4 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
         >
           {createPaymentMutation.isPending ? 'A criar…' : 'Criar e ir ao checkout'}
-        </button>
+        </Button>
       </div>
 
       <div className="rounded-xl border border-navy/10 bg-white dark:border-white/10 dark:bg-[#121a2f]">

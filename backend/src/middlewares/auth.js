@@ -21,13 +21,26 @@ async function attachDatabaseRole(user) {
     .eq('user_id', user.id);
 
   const codes = (data || []).map((row) => row.roles?.code).filter(Boolean);
+  let role = user.role;
   for (const code of ROLE_PRIORITY) {
     if (codes.includes(code)) {
-      return { ...user, role: code };
+      role = code;
+      break;
     }
   }
 
-  return user;
+  let merchantId = user.merchantId || null;
+  if (!merchantId) {
+    const { data: membership } = await admin
+      .from('merchant_members')
+      .select('merchant_id')
+      .eq('user_id', user.id)
+      .limit(1)
+      .maybeSingle();
+    merchantId = membership?.merchant_id || null;
+  }
+
+  return { ...user, role, merchantId };
 }
 
 function getJwks() {

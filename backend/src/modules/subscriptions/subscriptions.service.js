@@ -172,23 +172,8 @@ export async function listSubscriptionPlans() {
 }
 
 export async function resolveMerchantIdForUser(user) {
-  if (user?.merchantId) return user.merchantId;
-
-  const admin = getAdminOrThrow();
-  const { data, error } = await admin
-    .from('merchant_members')
-    .select('merchant_id')
-    .eq('user_id', user.id)
-    .limit(1)
-    .maybeSingle();
-
-  if (error) {
-    throw new AppError(error.message, 500, 'MERCHANT_LOOKUP_FAILED');
-  }
-  if (!data?.merchant_id) {
-    throw new AppError('Nenhum comerciante associado.', 400, 'MERCHANT_REQUIRED');
-  }
-  return data.merchant_id;
+  const { resolveOrCreateMerchantId } = await import('../auth/auth.service.js');
+  return resolveOrCreateMerchantId(user);
 }
 
 async function getPlanByCode(admin, planCode) {

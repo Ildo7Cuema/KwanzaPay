@@ -17,6 +17,7 @@ import { useState } from 'react';
 import { useAuthStore } from '../stores/authStore';
 import { useThemeStore } from '../stores/themeStore';
 import BrandLogo from '../components/BrandLogo';
+import Button from '../components/Button';
 import { getRoleLabel } from '../lib/roles';
 
 const links = [
@@ -93,7 +94,7 @@ export default function AppShell() {
         }`}
       >
         <div className="flex h-16 shrink-0 items-center justify-between gap-2 px-4">
-          <BrandLogo size={36} className="text-base" wordmarkClassName="leading-tight" />
+          <BrandLogo size={34} className="text-base" wordmarkClassName="leading-tight" />
           <button
             type="button"
             className="rounded-md p-2 hover:bg-white/10 lg:hidden"
@@ -162,22 +163,20 @@ export default function AppShell() {
             <span className="rounded-md bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand sm:hidden">
               {roleLabel}
             </span>
-            <button
-              type="button"
-              onClick={toggleTheme}
+            <Button
+              icon={theme === 'light' ? Moon : Sun}
+              iconSize={18}
               className="rounded-md p-2 hover:bg-surface dark:hover:bg-white/10"
+              onClick={toggleTheme}
               aria-label="Alternar tema"
-            >
-              {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-            </button>
-            <button
-              type="button"
+            />
+            <Button
+              icon={LogOut}
+              className="rounded-md px-3 py-2 text-sm hover:bg-surface dark:hover:bg-white/10"
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-surface dark:hover:bg-white/10"
             >
-              <LogOut size={16} />
               Sair
-            </button>
+            </Button>
           </div>
         </header>
 

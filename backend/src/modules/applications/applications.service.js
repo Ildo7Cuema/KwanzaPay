@@ -1,5 +1,6 @@
 import { getSupabaseAdmin } from '../../config/supabase.js';
 import { AppError } from '../../middlewares/errorHandler.js';
+import { resolveOrCreateMerchantId } from '../auth/auth.service.js';
 import { generateApiKeyPair } from './apiKeys.js';
 
 function getAdminOrThrow() {
@@ -11,31 +12,7 @@ function getAdminOrThrow() {
 }
 
 async function resolveMerchantId(user) {
-  if (user.merchantId) {
-    return user.merchantId;
-  }
-
-  const admin = getAdminOrThrow();
-  const { data, error } = await admin
-    .from('merchant_members')
-    .select('merchant_id')
-    .eq('user_id', user.id)
-    .limit(1)
-    .maybeSingle();
-
-  if (error) {
-    throw new AppError(error.message, 500, 'MERCHANT_LOOKUP_FAILED');
-  }
-
-  if (!data?.merchant_id) {
-    throw new AppError(
-      'Nenhum comerciante associado a esta conta. Complete o registo primeiro.',
-      400,
-      'MERCHANT_REQUIRED',
-    );
-  }
-
-  return data.merchant_id;
+  return resolveOrCreateMerchantId(user);
 }
 
 async function assertApplicationAccess(applicationId, merchantId) {

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { FileText, Printer, UserRound } from 'lucide-react';
+import Button from '../../components/Button';
 import { apiRequest } from '../../services/api';
 import { useAuthStore } from '../../stores/authStore';
 import { getRoleLabel } from '../../lib/roles';
@@ -127,13 +128,8 @@ export default function ProfilePage() {
 
 export function InvoicePrintActions({ onPrint }) {
   return (
-    <button
-      type="button"
-      onClick={onPrint}
-      className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand/90"
-    >
-      <Printer size={16} />
+    <Button variant="primary" icon={Printer} onClick={onPrint}>
       Imprimir
-    </button>
+    </Button>
   );
 }

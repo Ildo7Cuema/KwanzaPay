@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Loader2, FileText } from 'lucide-react';
+import { FileText, Phone, X } from 'lucide-react';
 import Modal from '../../components/Modal';
+import FormField from '../../components/FormField';
+import Button from '../../components/Button';
 import mcxExpressIcon from '../../assets/brands/multicaixa-express.png';
 import mcxIcon from '../../assets/brands/multicaixa.png';
 
@@ -106,17 +108,16 @@ export default function PlanPaymentModal({
         </div>
 
         {method === 'multicaixa_express' ? (
-          <label className="block text-sm">
-            <span className="font-medium">Telefone (opcional)</span>
-            <input
-              type="tel"
-              value={phone}
-              disabled={loading}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="9XX XXX XXX"
-              className="mt-1.5 w-full rounded-xl border border-navy/15 bg-white px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-            />
-          </label>
+          <FormField
+            label="Telefone (opcional)"
+            type="tel"
+            icon={Phone}
+            placeholder="ex.: 9XX XXX XXX"
+            value={phone}
+            disabled={loading}
+            onChange={(e) => setPhone(e.target.value)}
+            autoComplete="tel"
+          />
         ) : (
           <div className="rounded-xl border border-dashed border-navy/20 px-3 py-3 text-xs text-navy/60 dark:border-white/20 dark:text-white/60">
             Após confirmar, a referência será gerada e a fatura ficará no seu perfil.
@@ -130,23 +131,18 @@ export default function PlanPaymentModal({
         ) : null}
 
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button
-            type="button"
-            disabled={loading}
-            onClick={onClose}
-            className="rounded-xl px-4 py-2.5 text-sm font-medium text-navy/70 hover:bg-surface dark:text-white/70 dark:hover:bg-white/10"
-          >
+          <Button variant="ghost" icon={X} disabled={loading} onClick={onClose}>
             Cancelar
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="primary"
+            icon={FileText}
+            loading={loading}
             disabled={loading}
             onClick={() => onConfirm({ paymentMethod: method, phone })}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand/90 disabled:opacity-60"
           >
-            {loading ? <Loader2 size={16} className="animate-spin" /> : <FileText size={16} />}
             {loading ? 'A processar…' : 'Pagar e emitir fatura'}
-          </button>
+          </Button>
         </div>
       </div>
     </Modal>

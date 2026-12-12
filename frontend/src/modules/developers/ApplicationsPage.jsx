@@ -12,12 +12,21 @@ import {
   Copy,
   Check,
   Download,
+  AppWindow,
+  AlignLeft,
+  Globe,
+  Link2,
+  X,
+  ShieldCheck,
+  Info,
 } from 'lucide-react';
 import { apiRequest } from '../../services/api';
 import { useAuthStore } from '../../stores/authStore';
 import StatCard from '../../components/StatCard';
 import ValueIntro from '../../components/ValueIntro';
 import Modal from '../../components/Modal';
+import FormField from '../../components/FormField';
+import Button from '../../components/Button';
 
 const schema = z.object({
   name: z.string().min(2, 'Nome obrigatório'),
@@ -108,11 +117,13 @@ function CredentialRow({ label, value, copied, onCopy }) {
 
 export default function ApplicationsPage() {
   const token = useAuthStore((s) => s.token);
+  const userRole = useAuthStore((s) => s.user?.role);
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [createdSecrets, setCreatedSecrets] = useState(null);
   const [copiedField, setCopiedField] = useState('');
   const [error, setError] = useState('');
+  const isPlatformAdmin = userRole === 'superadmin' || userRole === 'admin';
 
   const { data, isLoading, isError, error: queryError } = useQuery({
     queryKey: ['applications'],
@@ -202,21 +213,38 @@ export default function ApplicationsPage() {
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-navy/60 dark:text-white/60">
             Integre o KwanzaPay como gateway de pagamentos online (GPO) nas suas aplicações
-            através de uma API única.
+            através de uma API única. Cada conta tem um workspace de comerciante onde vivem
+            as aplicações, chaves e pagamentos de teste.
           </p>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="primary"
+          icon={Plus}
+          className="rounded-lg"
           onClick={() => {
             setError('');
             setShowForm(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand/90"
         >
-          <Plus size={16} />
           Nova aplicação
-        </button>
+        </Button>
       </div>
+
+      {isPlatformAdmin ? (
+        <div className="flex gap-3 rounded-xl border border-brand/25 bg-brand/5 px-4 py-3 text-sm text-navy/80 dark:text-white/80">
+          <Info size={18} className="mt-0.5 shrink-0 text-brand" />
+          <div>
+            <p className="font-medium text-navy dark:text-white">
+              Está na área de integração (workspace da sua conta)
+            </p>
+            <p className="mt-1 text-navy/65 dark:text-white/65">
+              A <strong className="font-medium">Administração</strong> gere utilizadores e
+              comissões da plataforma. Este Portal do desenvolvedor é o workspace de testes da
+              sua própria conta — aqui cria aplicações e chaves API como um cliente faria.
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       <ValueIntro
         title="Como o KwanzaPay serve a sua integração"
@@ -263,17 +291,17 @@ export default function ApplicationsPage() {
             Crie a primeira aplicação para obter credenciais do ambiente de testes e começar a
             integrar o gateway.
           </p>
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            icon={Plus}
+            className="mt-4 rounded-lg"
             onClick={() => {
               setError('');
               setShowForm(true);
             }}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand/90"
           >
-            <Plus size={16} />
             Nova aplicação
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="space-y-3">
@@ -301,26 +329,26 @@ export default function ApplicationsPage() {
                   <ExternalLink size={14} />
                   Detalhes
                 </Link>
-                <button
-                  type="button"
+                <Button
+                  icon={KeyRound}
+                  iconSize={14}
+                  className="rounded-lg border border-navy/10 px-3 py-2 text-sm dark:border-white/10"
                   onClick={() => rotateMutation.mutate({ id: app.id, name: app.name })}
-                  className="inline-flex items-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-sm dark:border-white/10"
                 >
-                  <KeyRound size={14} />
                   Rodar chaves
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  icon={Trash2}
+                  iconSize={14}
+                  className="rounded-lg border border-danger/20 px-3 py-2 text-sm text-danger"
                   onClick={() => {
                     if (window.confirm('Eliminar esta aplicação?')) {
                       deleteMutation.mutate(app.id);
                     }
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg border border-danger/20 px-3 py-2 text-sm text-danger"
                 >
-                  <Trash2 size={14} />
                   Eliminar
-                </button>
+                </Button>
               </div>
             </div>
           ))}
@@ -340,90 +368,70 @@ export default function ApplicationsPage() {
           })}
           className="space-y-4"
         >
-          <label className="block space-y-1.5 text-sm">
-            <span className="font-medium">Nome</span>
-            <input
-              autoFocus
-              placeholder="Ex.: Loja Online Angola"
-              className="w-full rounded-lg border border-navy/15 bg-surface px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-              {...register('name')}
-            />
-            {errors.name ? <span className="text-danger">{errors.name.message}</span> : null}
-          </label>
+          <FormField
+            label="Nome"
+            icon={AppWindow}
+            placeholder="ex.: Loja Online Angola"
+            autoFocus
+            error={errors.name?.message}
+            {...register('name')}
+          />
 
-          <label className="block space-y-1.5 text-sm">
-            <span className="font-medium">Descrição</span>
-            <textarea
-              rows={3}
-              placeholder="Breve descrição da aplicação"
-              className="w-full rounded-lg border border-navy/15 bg-surface px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-              {...register('description')}
-            />
-          </label>
+          <FormField
+            as="textarea"
+            label="Descrição"
+            icon={AlignLeft}
+            placeholder="ex.: Loja online com checkout KwanzaPay"
+            rows={3}
+            {...register('description')}
+          />
 
           <div className="space-y-4 rounded-xl border border-navy/10 bg-surface/60 p-4 dark:border-white/10 dark:bg-navy/30">
             <p className="text-xs font-medium uppercase tracking-wide text-navy/50 dark:text-white/50">
               Endereços da aplicação
             </p>
 
-            <label className="block space-y-1.5 text-sm">
-              <span className="font-medium">Website</span>
-              <p className="text-xs leading-relaxed text-navy/60 dark:text-white/60">
-                Endereço público do seu site, loja ou aplicação. Serve para identificar o
-                projecto no painel KwanzaPay. Campo opcional.
-              </p>
-              <input
-                placeholder="Ex.: https://minhaloja.co.ao"
-                className="w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-                {...register('websiteUrl')}
-              />
-              <p className="text-[11px] text-navy/45 dark:text-white/45">
-                Outros exemplos: https://app.minhaempresa.ao · https://www.meusite.com
-              </p>
-              {errors.websiteUrl ? (
-                <span className="text-danger">{errors.websiteUrl.message}</span>
-              ) : null}
-            </label>
+            <FormField
+              label="Website"
+              icon={Globe}
+              placeholder="ex.: https://minhaloja.co.ao"
+              hint="Endereço público do seu site, loja ou aplicação. Serve para identificar o projecto no painel KwanzaPay. Campo opcional."
+              error={errors.websiteUrl?.message}
+              {...register('websiteUrl')}
+            />
+            <p className="-mt-2 text-[11px] text-navy/45 dark:text-white/45">
+              Outros exemplos: https://app.minhaempresa.ao · https://www.meusite.com
+            </p>
 
-            <label className="block space-y-1.5 text-sm">
-              <span className="font-medium">URL de retorno</span>
-              <p className="text-xs leading-relaxed text-navy/60 dark:text-white/60">
-                Página para onde o cliente é redireccionado depois de concluir (ou cancelar) o
-                pagamento no checkout KwanzaPay. Deve ser uma página sua, por exemplo de
-                “obrigado” ou “estado do pedido”. Campo opcional nesta fase.
-              </p>
-              <input
-                placeholder="Ex.: https://minhaloja.co.ao/pagamento/resultado"
-                className="w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 outline-none ring-brand focus:ring-2 dark:border-white/15 dark:bg-navy/40"
-                {...register('returnUrl')}
-              />
-              <p className="text-[11px] text-navy/45 dark:text-white/45">
-                Outros exemplos: https://app.minhaempresa.ao/checkout/callback ·
-                https://www.meusite.com/obrigado
-              </p>
-              {errors.returnUrl ? (
-                <span className="text-danger">{errors.returnUrl.message}</span>
-              ) : null}
-            </label>
+            <FormField
+              label="URL de retorno"
+              icon={Link2}
+              placeholder="ex.: https://minhaloja.co.ao/pagamento/resultado"
+              hint="Página para onde o cliente é redireccionado depois de concluir (ou cancelar) o pagamento no checkout KwanzaPay. Campo opcional nesta fase."
+              error={errors.returnUrl?.message}
+              {...register('returnUrl')}
+            />
+            <p className="-mt-2 text-[11px] text-navy/45 dark:text-white/45">
+              Outros exemplos: https://app.minhaempresa.ao/checkout/callback ·
+              https://www.meusite.com/obrigado
+            </p>
           </div>
 
           {error ? <p className="text-sm text-danger">{error}</p> : null}
 
           <div className="flex flex-col-reverse gap-2 border-t border-navy/10 pt-4 dark:border-white/10 sm:flex-row sm:justify-end">
-            <button
-              type="button"
-              onClick={closeFormModal}
-              className="rounded-lg px-4 py-2.5 text-sm hover:bg-surface dark:hover:bg-white/10"
-            >
+            <Button variant="ghost" icon={X} onClick={closeFormModal}>
               Cancelar
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
+              variant="primary"
+              icon={KeyRound}
+              loading={isSubmitting || createMutation.isPending}
               disabled={isSubmitting || createMutation.isPending}
-              className="rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
             >
               {createMutation.isPending ? 'A criar…' : 'Criar e gerar chaves'}
-            </button>
+            </Button>
           </div>
         </form>
       </Modal>
@@ -465,8 +473,10 @@ export default function ApplicationsPage() {
 
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
               <div className="flex flex-col gap-2 sm:flex-row">
-                <button
-                  type="button"
+                <Button
+                  icon={copiedField === 'all' ? Check : Copy}
+                  iconSize={14}
+                  className="rounded-lg border border-navy/10 px-3 py-2.5 text-sm hover:bg-surface dark:border-white/10 dark:hover:bg-white/10"
                   onClick={() =>
                     handleCopy(
                       'all',
@@ -476,30 +486,28 @@ export default function ApplicationsPage() {
                       ].join('\n')
                     )
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2.5 text-sm hover:bg-surface dark:border-white/10 dark:hover:bg-white/10"
                 >
-                  {copiedField === 'all' ? <Check size={14} /> : <Copy size={14} />}
                   {copiedField === 'all' ? 'Tudo copiado' : 'Copiar ambas'}
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  icon={Download}
+                  iconSize={14}
+                  className="rounded-lg border border-navy/10 px-3 py-2.5 text-sm hover:bg-surface dark:border-white/10 dark:hover:bg-white/10"
                   onClick={() => downloadCredentialsFile(createdSecrets)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2.5 text-sm hover:bg-surface dark:border-white/10 dark:hover:bg-white/10"
                 >
-                  <Download size={14} />
                   Exportar ficheiro .env
-                </button>
+                </Button>
               </div>
-              <button
-                type="button"
-                className="rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white"
+              <Button
+                variant="primary"
+                icon={ShieldCheck}
                 onClick={() => {
                   setCreatedSecrets(null);
                   setCopiedField('');
                 }}
               >
                 Já guardei
-              </button>
+              </Button>
             </div>
           </div>
         ) : null}

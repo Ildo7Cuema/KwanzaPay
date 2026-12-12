@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, Loader2, Lock, Sparkles } from 'lucide-react';
+import { Check, Lock, Sparkles, Wallet } from 'lucide-react';
 import { apiRequest } from '../../services/api';
 import { useAuthStore } from '../../stores/authStore';
 import PlanPaymentModal from './PlanPaymentModal';
+import Button from '../../components/Button';
 
 const HIGHLIGHT_CODE = 'profissional';
 
@@ -290,26 +291,31 @@ export default function SubscriptionPage() {
                   </li>
                 </ul>
 
-                <button
-                  type="button"
+                <Button
                   disabled={isCurrent || locked || plan.is_free || payMutation.isPending}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleChoose(plan);
                   }}
+                  icon={
+                    isCurrent
+                      ? Check
+                      : plan.is_free
+                        ? Sparkles
+                        : locked
+                          ? Lock
+                          : Wallet
+                  }
+                  loading={payMutation.isPending && payPlan?.code === plan.code}
+                  iconSize={locked ? 14 : 16}
                   className={[
-                    'mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all duration-200',
+                    'mt-6 h-11 w-full active:scale-[0.98]',
                     'disabled:opacity-55',
                     !locked && !isCurrent && !plan.is_free
-                      ? 'bg-brand text-white hover:bg-brand/90 active:scale-[0.98]'
-                      : 'bg-navy/[0.06] text-navy dark:bg-white/10 dark:text-white',
+                      ? 'rounded-xl bg-brand text-sm font-semibold text-white hover:bg-brand/90'
+                      : 'rounded-xl bg-navy/[0.06] text-sm font-semibold text-navy dark:bg-white/10 dark:text-white',
                   ].join(' ')}
                 >
-                  {payMutation.isPending && payPlan?.code === plan.code ? (
-                    <Loader2 size={16} className="animate-spin" />
-                  ) : locked ? (
-                    <Lock size={14} />
-                  ) : null}
                   {isCurrent
                     ? 'Plano actual'
                     : plan.is_free
@@ -317,7 +323,7 @@ export default function SubscriptionPage() {
                       : locked
                         ? 'Indisponível'
                         : 'Escolher plano'}
-                </button>
+                </Button>
               </article>
             );
           })}

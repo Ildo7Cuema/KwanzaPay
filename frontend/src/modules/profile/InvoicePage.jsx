@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Printer } from 'lucide-react';
 import BrandLogo from '../../components/BrandLogo';
+import Button from '../../components/Button';
 import { apiRequest } from '../../services/api';
 import { useAuthStore } from '../../stores/authStore';
 
@@ -52,14 +53,9 @@ export default function InvoicePage() {
           <ArrowLeft size={16} />
           Voltar ao perfil
         </Link>
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand/90"
-        >
-          <Printer size={16} />
+        <Button variant="primary" icon={Printer} onClick={() => window.print()}>
           Imprimir fatura
-        </button>
+        </Button>
       </div>
 
       {invoiceQuery.isLoading ? (

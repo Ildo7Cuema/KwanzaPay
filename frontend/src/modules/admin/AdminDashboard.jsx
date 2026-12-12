@@ -4,11 +4,25 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Percent, Users, Settings2 } from 'lucide-react';
+import {
+  Percent,
+  Users,
+  Settings2,
+  UserCog,
+  Coins,
+  Banknote,
+  StickyNote,
+  Ban,
+  CircleCheck,
+  Save,
+  RotateCcw,
+} from 'lucide-react';
 import { apiRequest } from '../../services/api';
 import { useAuthStore } from '../../stores/authStore';
 import StatCard from '../../components/StatCard';
 import ValueIntro from '../../components/ValueIntro';
+import FormField from '../../components/FormField';
+import Button from '../../components/Button';
 import { ROLE_LABELS } from '../../lib/roles';
 
 const feeSchema = z.object({
@@ -223,8 +237,11 @@ export default function AdminDashboard() {
                         <p className="text-xs text-navy/50 dark:text-white/50">{user.email}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <select
-                          className="rounded-lg border border-navy/15 bg-surface px-2 py-1.5 dark:border-white/15 dark:bg-navy/40"
+                        <FormField
+                          as="select"
+                          size="sm"
+                          icon={UserCog}
+                          wrapperClassName="min-w-[10rem]"
                           value={user.primary_role}
                           disabled={!isSuperadmin && user.primary_role === 'superadmin'}
                           onChange={(event) => {
@@ -243,7 +260,7 @@ export default function AdminDashboard() {
                               {label}
                             </option>
                           ))}
-                        </select>
+                        </FormField>
                       </td>
                       <td className="px-4 py-3">
                         <span
@@ -255,8 +272,9 @@ export default function AdminDashboard() {
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <button
-                          type="button"
+                        <Button
+                          icon={user.is_active ? Ban : CircleCheck}
+                          iconSize={14}
                           className="rounded-lg border border-navy/10 px-3 py-1.5 text-xs dark:border-white/10"
                           onClick={() =>
                             updateUserMutation.mutate({
@@ -266,7 +284,7 @@ export default function AdminDashboard() {
                           }
                         >
                           {user.is_active ? 'Suspender' : 'Activar'}
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   ))}
@@ -294,63 +312,63 @@ export default function AdminDashboard() {
               className="space-y-4"
               onSubmit={handleSubmit((values) => updateFeeMutation.mutate(values))}
             >
-              <label className="block space-y-1.5 text-sm">
-                <span className="font-medium">Percentagem (%)</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  className="w-full rounded-lg border border-navy/15 bg-surface px-3 py-2.5 dark:border-white/15 dark:bg-navy/40"
-                  {...register('percent_fee')}
-                />
-                {errors.percent_fee ? (
-                  <span className="text-danger">{errors.percent_fee.message}</span>
-                ) : null}
-              </label>
+              <FormField
+                label="Percentagem (%)"
+                type="number"
+                step="0.01"
+                icon={Percent}
+                placeholder="ex.: 2.50"
+                error={errors.percent_fee?.message}
+                {...register('percent_fee')}
+              />
 
-              <label className="block space-y-1.5 text-sm">
-                <span className="font-medium">Taxa fixa (AOA)</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  className="w-full rounded-lg border border-navy/15 bg-surface px-3 py-2.5 dark:border-white/15 dark:bg-navy/40"
-                  {...register('fixed_fee_aoa')}
-                />
-              </label>
+              <FormField
+                label="Taxa fixa (AOA)"
+                type="number"
+                step="0.01"
+                icon={Coins}
+                placeholder="ex.: 50.00"
+                {...register('fixed_fee_aoa')}
+              />
 
-              <label className="block space-y-1.5 text-sm">
-                <span className="font-medium">Comissão mínima (AOA)</span>
-                <input
-                  type="number"
-                  step="0.01"
-                  className="w-full rounded-lg border border-navy/15 bg-surface px-3 py-2.5 dark:border-white/15 dark:bg-navy/40"
-                  {...register('min_fee_aoa')}
-                />
-              </label>
+              <FormField
+                label="Comissão mínima (AOA)"
+                type="number"
+                step="0.01"
+                icon={Banknote}
+                placeholder="ex.: 25.00"
+                {...register('min_fee_aoa')}
+              />
 
-              <label className="block space-y-1.5 text-sm">
-                <span className="font-medium">Notas</span>
-                <textarea
-                  rows={3}
-                  className="w-full rounded-lg border border-navy/15 bg-surface px-3 py-2.5 dark:border-white/15 dark:bg-navy/40"
-                  {...register('notes')}
-                />
-              </label>
+              <FormField
+                as="textarea"
+                label="Notas"
+                icon={StickyNote}
+                placeholder="ex.: Comissão padrão para pagamentos em AOA"
+                rows={3}
+                {...register('notes')}
+              />
 
-              <button
-                type="submit"
-                disabled={isSubmitting || updateFeeMutation.isPending}
-                className="rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
-              >
-                {updateFeeMutation.isPending ? 'A guardar…' : 'Guardar comissão'}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  icon={Save}
+                  loading={isSubmitting || updateFeeMutation.isPending}
+                  disabled={isSubmitting || updateFeeMutation.isPending}
+                >
+                  {updateFeeMutation.isPending ? 'A guardar…' : 'Guardar comissão'}
+                </Button>
 
-              <button
-                type="button"
-                className="ml-2 text-sm text-navy/50 hover:underline dark:text-white/50"
-                onClick={() => reset()}
-              >
-                Repor
-              </button>
+                <Button
+                  variant="ghost"
+                  icon={RotateCcw}
+                  className="text-navy/50 dark:text-white/50"
+                  onClick={() => reset()}
+                >
+                  Repor
+                </Button>
+              </div>
             </form>
           )}
         </div>

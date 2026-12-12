@@ -4,17 +4,20 @@ import { useParams } from 'react-router-dom';
 import {
   CheckCircle2,
   Clock3,
+  ArrowRight,
   Loader2,
+  RefreshCw,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import BrandLogo from '../../components/BrandLogo';
+import Button from '../../components/Button';
 import { apiRequest } from '../../services/api';
 
 const OUTCOMES = [
-  { id: 'succeeded', label: 'Simular aprovação' },
-  { id: 'pending', label: 'Simular pendente' },
-  { id: 'failed', label: 'Simular rejeição' },
+  { id: 'succeeded', label: 'Simular aprovação', icon: CheckCircle2 },
+  { id: 'pending', label: 'Simular pendente', icon: Clock3 },
+  { id: 'failed', label: 'Simular rejeição', icon: XCircle },
 ];
 
 function formatAoa(value) {
@@ -153,38 +156,44 @@ export default function PaymentCheckoutPage() {
 
                   <div className="mt-4 space-y-2">
                     <p className="text-sm font-medium">Resultado a simular</p>
-                    {OUTCOMES.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSimulate(item.id)}
-                        className={`w-full rounded-lg border px-4 py-2.5 text-left text-sm ${
-                          simulate === item.id
-                            ? 'border-brand bg-brand/5'
-                            : 'border-navy/10 dark:border-white/10'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
+                    {OUTCOMES.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setSimulate(item.id)}
+                          className={`inline-flex w-full items-center gap-2.5 rounded-lg border px-4 py-2.5 text-left text-sm ${
+                            simulate === item.id
+                              ? 'border-brand bg-brand/5'
+                              : 'border-navy/10 dark:border-white/10'
+                          }`}
+                        >
+                          <Icon size={16} className="shrink-0 text-brand" strokeWidth={1.75} />
+                          {item.label}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {confirmMutation.isError ? (
                     <p className="mt-3 text-sm text-danger">{confirmMutation.error.message}</p>
                   ) : null}
 
-                  <button
-                    type="button"
+                  <Button
+                    variant="primary"
+                    className="mt-6 w-full rounded-lg"
+                    icon={payment.status === 'pending' ? RefreshCw : ArrowRight}
+                    loading={confirmMutation.isPending}
                     disabled={confirmMutation.isPending}
                     onClick={() => confirmMutation.mutate()}
-                    className="mt-6 w-full rounded-lg bg-brand px-4 py-2.5 font-medium text-white disabled:opacity-60"
                   >
                     {confirmMutation.isPending
                       ? 'A processar…'
                       : payment.status === 'pending'
                         ? 'Tentar novamente'
                         : 'Continuar'}
-                  </button>
+                  </Button>
                 </>
               ) : null}
 

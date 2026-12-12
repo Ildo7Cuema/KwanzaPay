@@ -45,6 +45,12 @@ select,
   cursor: pointer;
 }
 
+/* Native <option> lists use a light OS chrome; avoid inheriting white text from dark forms */
+option {
+  color: #101b35;
+  background-color: #ffffff;
+}
+
 button:disabled,
 [type='button']:disabled,
 [type='submit']:disabled,
@@ -193,6 +199,34 @@ button:disabled,
   animation: kp-node-pulse 3.6s ease-in-out infinite;
 }
 
+@keyframes kp-brand-lockup {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes kp-rolls-glow {
+  0%,
+  100% {
+    filter: brightness(1) saturate(1.05);
+  }
+  50% {
+    filter: brightness(1.1) saturate(1.14);
+  }
+}
+
+.kp-brand-lockup {
+  animation: kp-brand-lockup 5.5s ease-in-out infinite;
+}
+
+.kp-rolls-glow {
+  animation: kp-rolls-glow 4.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kp-bg-drift,
   .kp-bg-drift-reverse,
@@ -202,6 +236,8 @@ button:disabled,
   .kp-api-orbit-reverse,
   .kp-grid-pulse,
   .kp-node,
+  .kp-brand-lockup,
+  .kp-rolls-glow,
   .plan-card {
     animation: none !important;
   }
