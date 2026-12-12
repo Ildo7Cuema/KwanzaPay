@@ -1,0 +1,227 @@
+openapi: 3.0.3
+info:
+  title: KwanzaPay API
+  version: 1.0.0
+  description: |
+    Gateway de pagamentos angolano. Ambiente sandbox activo via chaves `sk_test_`.
+  contact:
+    email: appkwanzapay@gmail.com
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Desenvolvimento local
+  - url: https://api.kwanzapay.ao/api/v1
+    description: Produção (futuro)
+tags:
+  - name: Health
+  - name: Payments
+  - name: Applications
+  - name: Auth
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Estado do serviço
+      responses:
+        '200':
+          description: OK
+  /payments:
+    post:
+      tags: [Payments]
+      summary: Criar pagamento (API Key)
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          schema:
+            type: string
+          description: Chave de idempotência opcional
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePayment'
+            example:
+              amount: 2500
+              currency: AOA
+              description: Encomenda #1042
+              reference: ORD-1042
+      responses:
+        '201':
+          description: Pagamento criado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Payment'
+        '403':
+          description: Produção desactivada ou chave inválida
+    get:
+      tags: [Payments]
+      summary: Listar pagamentos (JWT portal)
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: Lista de pagamentos
+  /payments/methods:
+    get:
+      tags: [Payments]
+      summary: Métodos de pagamento disponíveis
+      responses:
+        '200':
+          description: Lista de métodos
+  /payments/sandbox:
+    post:
+      tags: [Payments]
+      summary: Criar pagamento sandbox a partir do portal (JWT)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CreatePayment'
+                - type: object
+                  required: [application_id]
+                  properties:
+                    application_id:
+                      type: string
+                      format: uuid
+      responses:
+        '201':
+          description: Pagamento criado
+  /payments/{id}:
+    get:
+      tags: [Payments]
+      summary: Obter pagamento (público limitado ou autenticado)
+      parameters:
+        - $ref: '#/components/parameters/PaymentId'
+      responses:
+        '200':
+          description: Detalhe do pagamento
+  /payments/{id}/confirm:
+    post:
+      tags: [Payments]
+      summary: Confirmar pagamento no checkout sandbox
+      parameters:
+        - $ref: '#/components/parameters/PaymentId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                simulate:
+                  type: string
+                  enum: [succeeded, failed, pending]
+                  default: succeeded
+      responses:
+        '200':
+          description: Pagamento actualizado
+  /payments/{id}/cancel:
+    post:
+      tags: [Payments]
+      summary: Cancelar pagamento
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PaymentId'
+      responses:
+        '200':
+          description: Pagamento cancelado
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: sk_test_… / sk_live_…
+      description: Secret API Key da aplicação
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Sessão do portal (Supabase / local)
+  parameters:
+    PaymentId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    CreatePayment:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: number
+          exclusiveMinimum: 0
+          example: 1500
+        currency:
+          type: string
+          default: AOA
+        description:
+          type: string
+          maxLength: 500
+        reference:
+          type: string
+          maxLength: 120
+        metadata:
+          type: object
+          additionalProperties: true
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        amount:
+          type: number
+        currency:
+          type: string
+        description:
+          type: string
+          nullable: true
+        reference:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+            [
+              created,
+              pending,
+              processing,
+              succeeded,
+              failed,
+              cancelled,
+              expired,
+              refunded,
+              partially_refunded,
+            ]
+        environment:
+          type: string
+          enum: [sandbox, production]
+        checkout_url:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time

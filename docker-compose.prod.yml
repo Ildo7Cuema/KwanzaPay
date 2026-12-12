@@ -1,0 +1,31 @@
+# Produção com Caddy (HTTPS).
+# Requer DNS a apontar para o host e portas 80/443 abertas.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+    restart: unless-stopped
+
+  web:
+    ports: []
+
+  api:
+    ports: []
+    environment:
+      CORS_ORIGIN: https://app.kwanzapay.ao,https://www.kwanzapay.ao,https://checkout.kwanzapay.ao
+
+volumes:
+  caddy_data:
+  caddy_config:

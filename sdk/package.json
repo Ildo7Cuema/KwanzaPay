@@ -1,0 +1,23 @@
+{
+  "name": "@kwanzapay/sdk",
+  "version": "0.1.0",
+  "description": "SDK JavaScript oficial (inicial) da KwanzaPay",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "kwanzapay",
+    "angola",
+    "payments",
+    "aoa"
+  ]
+}

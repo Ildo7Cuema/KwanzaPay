@@ -1,0 +1,773 @@
+# KWANZAPAY — MASTER DEVELOPMENT PROMPT
+## Plataforma Unificada de Gateway de Pagamentos Online para Angola
+
+---
+
+
+
+# 1. PAPEL E RESPONSABILIDADE DA IA
+
+Actua como um Engenheiro de Software Sénior, Arquitecto de Sistemas, Especialista em FinTech, Backend Engineer e UI/UX Designer, com mais de 15 anos de experiência no desenvolvimento de plataformas financeiras, sistemas SaaS, APIs de pagamentos e aplicações empresariais de elevada complexidade.
+
+A tua missão é projectar e desenvolver o **KwanzaPay**, uma plataforma tecnológica de Gateway de Pagamentos Online (GPO), concebida inicialmente para o mercado angolano.
+
+Não desenvolvas apenas uma interface visual. Desenvolve uma aplicação real, modular, segura, escalável, funcional e preparada para integrações com provedores de pagamentos.
+
+Trabalha como se estivesses a desenvolver um produto fintech comercial destinado a ser utilizado por milhares de empresas e desenvolvedores.
+
+# 2. VISÃO E OBJECTIVO DO PROJECTO
+
+O KwanzaPay será uma plataforma de agregação e orquestração de pagamentos digitais que permitirá a desenvolvedores, empresas, instituições e comerciantes integrarem diferentes métodos de pagamento nas suas aplicações através de uma única API.
+
+A plataforma deverá simplificar a integração de pagamentos online em Angola, eliminando a necessidade de cada empresa desenvolver individualmente integrações com diferentes provedores financeiros.
+
+O KwanzaPay deverá permitir:
+
+- Criar contas de desenvolvedores e empresas.
+- Registar diferentes aplicações e projectos.
+- Gerar credenciais de integração (API Keys).
+- Disponibilizar APIs REST para pagamentos.
+- Criar e acompanhar transacções.
+- Integrar diferentes provedores de pagamentos.
+- Disponibilizar páginas de checkout hospedadas.
+- Receber notificações através de Webhooks.
+- Disponibilizar ambiente de testes (Sandbox).
+- Consultar relatórios e estatísticas financeiras.
+- Gerir comissões e planos comerciais.
+- Administrar comerciantes, aplicações e provedores.
+
+**Posicionamento da marca:**
+
+KwanzaPay — Simplificando pagamentos, conectando negócios.
+
+**Mercado inicial:** Angola.
+
+**Moeda principal:** AOA (Kwanza).
+
+**Idioma principal:** Português.
+
+# 3. STACK TECNOLÓGICA OBRIGATÓRIA
+
+Utiliza preferencialmente JavaScript, evitando TypeScript.
+
+## Frontend
+- React.js.
+- Vite.js.
+- Tailwind CSS.
+- React Router.
+- TanStack Query.
+- Zustand para gestão de estado global, quando necessário.
+- Lucide React para ícones.
+- Recharts para gráficos.
+- React Hook Form.
+- Zod para validação.
+
+## Backend
+- Node.js.
+- Express.js.
+- JavaScript ES Modules.
+- REST API.
+- JWT para autenticação de serviços e sessões, quando adequado.
+- Middleware de autorização e validação.
+- Arquitectura modular por domínio.
+
+## Base de dados
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Storage, quando necessário.
+- Row Level Security (RLS).
+
+## Infraestrutura
+- Docker.
+- Redis para filas e controlo de tarefas, quando necessário.
+- Variáveis de ambiente.
+- Logs estruturados.
+- Sistema de monitorização.
+
+A arquitectura deverá separar claramente o frontend, o backend e o motor de pagamentos.
+
+Não colocar credenciais privilegiadas, chaves privadas ou lógica financeira sensível no frontend.
+
+# 4. IDENTIDADE VISUAL E EXPERIÊNCIA DO UTILIZADOR
+
+Desenvolve uma interface moderna, premium, profissional e minimalista, inspirada na qualidade visual de plataformas como Stripe, Adyen e Paystack, sem copiar os seus layouts ou identidade visual.
+
+## Identidade visual
+
+Nome: KwanzaPay.
+
+Estilo: FinTech Premium.
+
+Paleta sugerida:
+- Azul-marinho: #101B35.
+- Azul principal: #2563EB.
+- Azul claro: #60A5FA.
+- Branco: #FFFFFF.
+- Cinzento claro: #F3F5F9.
+- Verde: #16A34A para estados de sucesso.
+- Vermelho: #DC2626 para erros.
+- Laranja: #F59E0B para estados pendentes.
+
+## Requisitos de interface
+
+- Design responsivo para computadores, tablets e telemóveis.
+- Sidebar moderna e recolhível.
+- Dashboard com cartões estatísticos.
+- Gráficos financeiros interactivos.
+- Tabelas profissionais com pesquisa, filtros e paginação.
+- Modais modernos.
+- Formulários com validação.
+- Feedback visual para todas as operações.
+- Skeleton loading.
+- Toast notifications.
+- Estados vazios bem desenhados.
+- Dark Mode e Light Mode.
+- Tipografia consistente.
+- Ícones Lucide React.
+
+Evita interfaces genéricas, excesso de cores, sombras exageradas e elementos decorativos desnecessários.
+
+Toda a interface deverá estar em português.
+
+# 5. ARQUITECTURA DOS MÓDULOS
+
+A aplicação deverá possuir quatro áreas principais.
+
+## 5.1. ADMINISTRADOR DA PLATAFORMA
+
+Criar um painel administrativo central com controlo global do KwanzaPay.
+
+Funcionalidades:
+
+### Dashboard administrativo
+- Total de comerciantes registados.
+- Total de aplicações criadas.
+- Volume financeiro processado.
+- Total de transacções.
+- Transacções aprovadas.
+- Transacções rejeitadas.
+- Transacções pendentes.
+- Taxa de sucesso.
+- Receitas provenientes de comissões.
+- Gráficos de actividade diária, semanal e mensal.
+
+### Gestão de utilizadores
+- Listar utilizadores.
+- Consultar detalhes.
+- Activar e suspender contas.
+- Gerir permissões.
+- Consultar histórico de actividades.
+
+### Gestão de comerciantes
+- Registar comerciantes.
+- Aprovar ou rejeitar candidaturas.
+- Consultar informações empresariais.
+- Gerir estado das contas.
+- Consultar aplicações associadas.
+- Consultar transacções.
+
+### Gestão de provedores
+- Registar provedores financeiros.
+- Configurar integrações.
+- Activar ou desactivar provedores.
+- Gerir credenciais de integração de forma segura.
+- Consultar disponibilidade dos provedores.
+- Consultar histórico de falhas.
+- Configurar prioridades de encaminhamento.
+
+### Gestão financeira
+- Consultar todas as transacções.
+- Consultar comissões.
+- Configurar taxas comerciais.
+- Consultar reembolsos.
+- Consultar liquidações reportadas pelos parceiros.
+- Executar reconciliação financeira.
+- Exportar relatórios.
+
+### Configurações
+- Configurações gerais.
+- Configurações de segurança.
+- Gestão de planos.
+- Gestão de permissões.
+- Logs de auditoria.
+- Configuração de notificações.
+
+## 5.2. DEVELOPERS PORTAL
+
+Esta será uma das áreas mais importantes do KwanzaPay.
+
+O objectivo é permitir que qualquer desenvolvedor consiga integrar pagamentos na sua aplicação com facilidade.
+
+### Dashboard do desenvolvedor
+
+Apresentar:
+- Total de aplicações.
+- Total de pagamentos.
+- Volume processado.
+- Taxa de aprovação.
+- Últimas transacções.
+- Actividade recente.
+- Estado das integrações.
+
+### Gestão de aplicações
+
+Permitir:
+
+- Criar aplicações.
+- Definir nome da aplicação.
+- Adicionar descrição.
+- Definir domínio.
+- Configurar URL de retorno.
+- Configurar ambiente Sandbox.
+- Configurar ambiente Production.
+- Activar ou suspender aplicações.
+- Eliminar aplicações segundo regras de segurança.
+
+### Gestão de API Keys
+
+Cada aplicação deverá possuir credenciais independentes.
+
+Criar:
+- Public Key.
+- Secret Key.
+- Test Public Key.
+- Test Secret Key.
+
+As credenciais deverão possuir prefixos identificáveis, por exemplo:
+
+`pk_test_`
+`sk_test_`
+`pk_live_`
+`sk_live_`
+
+Requisitos:
+
+- Mostrar a Secret Key apenas no momento da criação ou rotação.
+- Armazenar apenas hashes das chaves de autenticação, quando aplicável.
+- Permitir revogação.
+- Permitir rotação de credenciais.
+- Registar utilização.
+- Separar rigorosamente Sandbox e Production.
+- Nunca expor credenciais privadas no frontend.
+
+### Webhooks
+
+Permitir:
+
+- Registar endpoint de Webhook.
+- Seleccionar eventos.
+- Gerar segredo de assinatura.
+- Consultar notificações enviadas.
+- Consultar respostas HTTP.
+- Consultar tentativas de entrega.
+- Reenviar notificações.
+- Testar Webhooks.
+
+Eventos iniciais:
+
+- payment.created
+- payment.pending
+- payment.succeeded
+- payment.failed
+- payment.cancelled
+- refund.created
+- refund.succeeded
+
+Os Webhooks deverão utilizar assinatura HMAC-SHA256, timestamps, protecção contra replay e mecanismo de repetição automática.
+
+### Documentação API
+
+Criar uma área de documentação técnica com:
+
+- Autenticação.
+- Criar pagamento.
+- Consultar pagamento.
+- Cancelar pagamento.
+- Consultar métodos disponíveis.
+- Consultar reembolsos.
+- Webhooks.
+- Códigos de resposta.
+- Exemplos de integração.
+
+Disponibilizar exemplos em JavaScript, PHP, Node.js e Python.
+
+## 5.3. MERCHANT DASHBOARD
+
+Área destinada às empresas e comerciantes.
+
+Funcionalidades:
+
+- Dashboard financeiro.
+- Histórico de pagamentos.
+- Pesquisa de transacções.
+- Filtros por data e estado.
+- Consulta de detalhes.
+- Gestão de aplicações.
+- Consulta de comissões.
+- Gestão de reembolsos, quando suportados.
+- Relatórios financeiros.
+- Exportação CSV e PDF.
+- Gestão de utilizadores e permissões da empresa.
+- Configuração de notificações.
+
+## 5.4. CHECKOUT
+
+Criar uma página de pagamento hospedada pelo KwanzaPay.
+
+Exemplo:
+
+`checkout.kwanzapay.ao/pay/{payment_id}`
+
+A página deverá apresentar:
+
+- Logótipo do KwanzaPay.
+- Nome do comerciante.
+- Descrição do pagamento.
+- Valor em AOA.
+- Referência da operação.
+- Métodos de pagamento disponíveis.
+- Instruções específicas do método seleccionado.
+- Estado do pagamento.
+- Página de sucesso.
+- Página de pagamento rejeitado.
+- Página de pagamento pendente.
+
+O checkout deverá ser responsivo, simples, seguro e de fácil utilização.
+
+Não recolher nem armazenar dados completos de cartões bancários.
+
+# 6. PAYMENT ENGINE — MOTOR CENTRAL DE PAGAMENTOS
+
+Este é o núcleo mais importante do KwanzaPay.
+
+Desenvolver um motor de pagamentos independente dos provedores financeiros.
+
+O motor deverá:
+
+1. Receber pedidos de pagamento.
+2. Validar credenciais.
+3. Validar o comerciante.
+4. Validar a aplicação.
+5. Validar valores e moeda.
+6. Verificar a chave de idempotência.
+7. Criar a transacção.
+8. Identificar métodos disponíveis.
+9. Encaminhar a operação para o adaptador adequado.
+10. Processar a resposta do provedor.
+11. Actualizar o estado da transacção.
+12. Registar todos os eventos.
+13. Notificar o comerciante através de Webhook.
+
+## Estados das transacções
+
+Implementar estados controlados:
+
+- created
+- pending
+- processing
+- succeeded
+- failed
+- cancelled
+- expired
+- refunded
+- partially_refunded
+
+Implementar uma máquina de estados para impedir transições inválidas.
+
+Uma transacção aprovada não deverá ser automaticamente considerada liquidada.
+
+## Arquitectura de provedores
+
+Criar uma arquitectura de adaptadores independentes.
+
+Exemplo:
+
+`src/modules/providers/`
+
+- ProviderAdapter.js
+- EmisAdapter.js
+- AppyPayAdapter.js
+- SandboxAdapter.js
+
+Todos os adaptadores deverão implementar um contrato comum.
+
+Operações:
+
+- createPayment()
+- getPaymentStatus()
+- cancelPayment()
+- refundPayment()
+- verifyWebhook()
+- getAvailableMethods()
+
+A implementação real de cada provedor deverá respeitar a documentação oficial, os contratos e as credenciais disponibilizadas pelos parceiros.
+
+Nunca inventar endpoints, credenciais ou respostas de APIs financeiras reais.
+
+Se não existir documentação ou acesso autorizado, criar apenas o adaptador estrutural e identificar claramente o que está pendente.
+
+# 7. API REST PÚBLICA
+
+Criar uma API versionada:
+
+`/api/v1/`
+
+Endpoints iniciais:
+
+### Payments
+- POST /payments
+- GET /payments/:id
+- GET /payments
+- POST /payments/:id/cancel
+- POST /payments/:id/refund
+
+### Applications
+- GET /applications
+- POST /applications
+- GET /applications/:id
+- PATCH /applications/:id
+
+### Webhooks
+- GET /webhooks
+- POST /webhooks
+- PATCH /webhooks/:id
+- POST /webhooks/:id/test
+- POST /webhooks/:id/retry
+
+### Payment Methods
+- GET /payment-methods
+
+### Merchants
+- GET /merchant/profile
+- PATCH /merchant/profile
+
+Todas as rotas privadas deverão possuir autenticação, autorização e validação.
+
+Implementar rate limiting e idempotency nas operações financeiras.
+
+# 8. MODELO DE BASE DE DADOS
+
+Utilizar PostgreSQL através do Supabase.
+
+Criar migrations SQL organizadas.
+
+Tabelas principais:
+
+## Autenticação e utilizadores
+- profiles
+- roles
+- permissions
+- user_roles
+- audit_logs
+
+## Comerciantes
+- merchants
+- merchant_members
+- merchant_documents
+
+## Aplicações
+- applications
+- api_keys
+- application_domains
+
+## Provedores
+- providers
+- provider_credentials
+- provider_methods
+- provider_configs
+
+## Pagamentos
+- payments
+- payment_attempts
+- payment_events
+- payment_methods
+- refunds
+
+## Webhooks
+- webhook_endpoints
+- webhook_events
+- webhook_deliveries
+
+## Financeiro
+- fee_configs
+- transaction_fees
+- settlements
+- reconciliation_records
+
+Criar relações, índices, constraints e políticas de integridade.
+
+Implementar isolamento multi-tenant rigoroso.
+
+Um comerciante só poderá consultar os seus próprios dados.
+
+As operações privilegiadas deverão ocorrer exclusivamente no backend.
+
+Criar políticas RLS apropriadas para as tabelas acessíveis pelo frontend.
+
+Não disponibilizar a Service Role Key do Supabase no cliente.
+
+# 9. SEGURANÇA E CONFORMIDADE
+
+A segurança deverá ser considerada desde a primeira linha de código.
+
+Implementar:
+
+- HTTPS obrigatório em produção.
+- Validação de entradas.
+- Protecção contra SQL Injection.
+- Protecção contra XSS.
+- Protecção contra CSRF, quando aplicável.
+- Rate Limiting.
+- CORS configurado.
+- Gestão segura de sessões.
+- Rotação de chaves.
+- Encriptação de credenciais dos provedores.
+- Logs de auditoria.
+- Verificação de assinaturas de Webhooks.
+- Idempotência.
+- Controlo de permissões.
+- Protecção contra acesso indevido entre comerciantes.
+- Gestão segura de segredos.
+
+Não armazenar dados completos de cartões.
+
+Considerar os requisitos PCI DSS quando existir processamento de cartões e manter os dados sensíveis fora da infraestrutura sempre que possível.
+
+A arquitectura deverá respeitar o enquadramento legal aplicável em Angola, incluindo os requisitos do BNA e as regras aplicáveis aos prestadores de serviços de pagamento.
+
+Não implementar movimentação, custódia ou liquidação de fundos por conta própria sem o enquadramento jurídico e as autorizações necessárias.
+
+# 10. AMBIENTE SANDBOX
+
+Criar um ambiente de testes completamente separado do ambiente de produção.
+
+Prefixos de credenciais:
+
+`pk_test_`
+`sk_test_`
+
+Permitir simular:
+
+- Pagamento aprovado.
+- Pagamento rejeitado.
+- Pagamento pendente.
+- Pagamento expirado.
+- Falha de comunicação com provedor.
+- Reenvio de Webhook.
+
+As simulações deverão utilizar dados fictícios e nunca movimentar dinheiro real.
+
+Separar os registos, credenciais e configurações dos dois ambientes.
+
+# 11. SISTEMA DE PLANOS E COMISSÕES
+
+Preparar uma estrutura comercial configurável.
+
+Planos:
+
+- Starter.
+- Professional.
+- Business.
+- Enterprise.
+
+Permitir configurar:
+
+- Mensalidade.
+- Comissão percentual.
+- Comissão fixa.
+- Limites de utilização.
+- Métodos de pagamento disponíveis.
+- Volume mensal permitido.
+
+As regras de cobrança deverão ser configuráveis pelo administrador.
+
+Não assumir que uma comissão pode ser adicionada ao valor cobrado ao cliente sem validação contratual e regulamentar.
+
+# 12. ESTRUTURA DO PROJECTO
+
+Organizar o código de forma modular.
+
+Estrutura sugerida:
+
+kwanzapay/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── modules/
+│   │   │   ├── admin/
+│   │   │   ├── developers/
+│   │   │   ├── merchants/
+│   │   │   └── checkout/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── stores/
+│   │   ├── routes/
+│   │   └── utils/
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middlewares/
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── merchants/
+│   │   │   ├── applications/
+│   │   │   ├── payments/
+│   │   │   ├── providers/
+│   │   │   ├── webhooks/
+│   │   │   ├── refunds/
+│   │   │   ├── settlements/
+│   │   │   └── reports/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── queues/
+│   │   ├── utils/
+│   │   └── app.js
+│   └── package.json
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   └── policies/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api.md
+│   ├── database.md
+│   └── integrations.md
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
+
+A estrutura pode ser adaptada conforme as necessidades técnicas, sem comprometer a separação dos módulos.
+
+# 13. REGRAS DE DESENVOLVIMENTO
+
+Seguir rigorosamente estas orientações:
+
+1. Antes de implementar, analisar a estrutura actual do projecto.
+2. Não destruir ficheiros ou configurações existentes sem necessidade.
+3. Desenvolver funcionalidades reais, não apenas componentes visuais.
+4. Não utilizar dados fictícios em produção.
+5. Utilizar dados de demonstração apenas em ambientes de desenvolvimento.
+6. Não deixar botões sem funcionalidades.
+7. Não criar rotas sem implementação.
+8. Não duplicar componentes.
+9. Reutilizar componentes e serviços.
+10. Manter separação entre frontend e backend.
+11. Validar todos os formulários.
+12. Implementar tratamento global de erros.
+13. Escrever código limpo, legível e documentado.
+14. Utilizar nomes consistentes para ficheiros, funções e variáveis.
+15. Criar testes unitários e de integração.
+16. Garantir que cada módulo funciona antes de avançar para o seguinte.
+17. Nunca expor segredos no frontend.
+18. Não inventar integrações financeiras.
+19. Não considerar uma transacção paga sem confirmação verificável do provedor.
+20. Documentar todas as decisões arquitecturais relevantes.
+
+# 14. METODOLOGIA DE EXECUÇÃO
+
+Não tentes desenvolver toda a aplicação numa única operação.
+
+Trabalha de forma incremental.
+
+## ETAPA 1 — Planeamento
+
+- Analisar requisitos.
+- Definir arquitectura.
+- Criar estrutura de pastas.
+- Definir modelo de dados.
+- Definir fluxos de utilizadores.
+- Preparar documentação técnica.
+
+## ETAPA 2 — Fundação
+
+- Configurar React.
+- Configurar Vite.
+- Configurar Tailwind CSS.
+- Configurar Node.js e Express.
+- Configurar Supabase.
+- Configurar autenticação.
+- Criar sistema de permissões.
+
+## ETAPA 3 — Painéis
+
+- Desenvolver dashboard administrativo.
+- Desenvolver portal de desenvolvedores.
+- Desenvolver painel dos comerciantes.
+- Desenvolver checkout.
+
+## ETAPA 4 — Motor de pagamentos
+
+- Criar módulo de pagamentos.
+- Criar sistema de estados.
+- Criar idempotência.
+- Criar sistema de provedores.
+- Criar adaptador Sandbox.
+- Implementar Webhooks.
+
+## ETAPA 5 — API e documentação
+
+- Criar endpoints.
+- Criar autenticação de API.
+- Criar documentação.
+- Criar exemplos de integração.
+- Criar SDK JavaScript inicial.
+
+## ETAPA 6 — Testes e segurança
+
+- Testes de autenticação.
+- Testes de isolamento de comerciantes.
+- Testes de pagamentos.
+- Testes de Webhooks.
+- Testes de idempotência.
+- Testes de falhas.
+- Revisão de segurança.
+
+## ETAPA 7 — Preparação para produção
+
+- Configurar infraestrutura.
+- Configurar domínios.
+- Configurar HTTPS.
+- Configurar monitorização.
+- Configurar backups.
+- Validar integrações com parceiros.
+- Preparar documentação operacional.
+
+# 15. INSTRUÇÃO INICIAL AO CURSOR AI
+
+Começa por analisar o projecto aberto no workspace.
+
+Não comeces imediatamente a escrever todos os módulos.
+
+Primeiro, apresenta:
+
+1. A arquitectura técnica proposta.
+2. A estrutura de pastas.
+3. O modelo inicial da base de dados.
+4. Os principais fluxos da aplicação.
+5. As dependências necessárias.
+6. O plano de implementação.
+
+Depois de apresentar o planeamento, começa a desenvolver a primeira etapa da aplicação, implementando a fundação do projecto.
+
+Trabalha em pequenas entregas, verifica os erros, testa cada funcionalidade e mantém a documentação actualizada.
+
+Não avances para uma nova etapa enquanto a anterior não estiver funcional e validada.
+
+Se alguma funcionalidade depender de documentação, credenciais ou autorização de um parceiro financeiro, identifica essa dependência e desenvolve apenas a estrutura de integração e o ambiente Sandbox.
+
+# RESULTADO ESPERADO
+
+Construir o KwanzaPay como uma plataforma FinTech profissional, escalável e preparada para o mercado angolano, permitindo que desenvolvedores e empresas integrem pagamentos online nas suas aplicações através de uma API unificada.
+
+O produto deverá apresentar qualidade de engenharia, segurança financeira, excelente experiência de utilização e arquitectura preparada para integrar múltiplos provedores de pagamentos.
+
+**KWANZAPAY — Simplificando pagamentos, conectando negócios.**

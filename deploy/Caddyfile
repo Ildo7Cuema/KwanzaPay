@@ -1,0 +1,22 @@
+# Reverse proxy com HTTPS automático (Let's Encrypt)
+# Uso: caddy run --config deploy/Caddyfile
+# Ajuste os domínios antes de produção.
+
+{
+  email appkwanzapay@gmail.com
+}
+
+app.kwanzapay.ao, www.kwanzapay.ao {
+  encode gzip
+  reverse_proxy web:80
+}
+
+api.kwanzapay.ao {
+  encode gzip
+  reverse_proxy api:4000
+}
+
+checkout.kwanzapay.ao {
+  encode gzip
+  reverse_proxy web:80
+}
